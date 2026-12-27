@@ -1,0 +1,12 @@
+node_modules
+.wrangler
+.dev.vars*
+.env*
+
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+_arsip/
+data/

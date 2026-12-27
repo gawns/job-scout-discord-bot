@@ -1,0 +1,52 @@
+# job-scout: bot Discord pencari loker (searcher.bot). Cara pasang: README.md
+name = "job-scout"
+main = "src/index.js"
+compatibility_date = "2026-06-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+# Dikunci ke satu account_id biar tidak salah deploy ke akun lain.
+account_id = "ISI_ACCOUNT_ID_CLOUDFLARE_KAMU"
+
+[vars]
+# ID akun Instagram profesional jobscout.jogja (bukan rahasia). Tokennya tetap di secret IG_TOKEN.
+IG_ID = "ISI_IG_BUSINESS_ACCOUNT_ID"
+APP_ID = "ISI_DISCORD_APPLICATION_ID"
+PUBLIC_KEY = "ISI_DISCORD_PUBLIC_KEY"
+GUILD_ID = "ISI_DISCORD_GUILD_ID"
+CHANNEL_ID = "ISI_DISCORD_CHANNEL_ID"
+AI_BASE_URL = "https://endpoint-openai-compatible-kamu/v1"
+AI_MODEL = "deepseek-v4.1-flash"
+# Kuota Keenable 100.000/bulan dihitung per organisasi. Turunkan kalau key-nya seorganisasi dengan AI Scout.
+MAX_KEENABLE = "3000"
+# "0" = hanya Owner/Admin yang bisa pakai. "1" = beta dibuka (tetap menunggu nilai ujian minimal 80%).
+BETA_BUKA = "0"
+# Isi ID role beta kalau mau dibatasi ke satu role. Kosong = semua yang bisa melihat channel.
+BETA_ROLE_ID = ""
+MAX_USER = "20"
+# Tanggal beta selesai (YYYY-MM-DD). Teks CV dihapus 30 hari sesudahnya. Kosong = beta masih jalan.
+BETA_SELESAI = ""
+# Alamat worker ini, dipakai Discord untuk mengambil banner panel.
+ALAMAT = "https://nama-worker-kamu.workers.dev"
+
+# Secret (npx wrangler secret put NAMA): DISCORD_TOKEN, KEENABLE_API_KEY, AI_API_KEY, CV_KEY
+# Opsional, jalan resmi Instagram: IG_TOKEN (token Meta, IG_ID-nya di [vars])
+
+[observability]
+enabled = true
+
+[triggers]
+crons = ["* * * * *"]
+
+[assets]
+directory = "./public"
+
+[ai]
+binding = "AI"
+
+[browser]
+binding = "BROWSER"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "job-scout"
+database_id = "ISI_D1_DATABASE_ID"
